@@ -25,3 +25,31 @@ and displaying driver performance statistics.
 - Average rating
 - Low-rating indicator
 - Reactive dashboard updates
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Aakriti-malla/feedback-system.git
+```
+
+Navigate to the project:
+
+```bash
+cd feedback-system
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+ng serve
+```
+
+Open http://localhost:4200/
