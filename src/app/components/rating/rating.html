@@ -1,0 +1,22 @@
+
+<div class="rating-container" (mouseleave)="onLeave()">
+
+  @for (star of stars; track star) {
+    <button
+      type="button"
+      class="star-button"
+      [class.active]="isActive(star)"
+      [attr.aria-label]="'Rate ' + star + ' out of 5'"
+      [attr.aria-pressed]="rating === star"
+      (mouseenter)="onHover(star)"
+      (focus)="onHover(star)"
+      (blur)="onLeave()"
+      (click)="selectRating(star)"
+    >
+      <span aria-hidden="true">
+        {{ isActive(star) ? '★' : '☆' }}
+      </span>
+    </button>
+  }
+
+</div>

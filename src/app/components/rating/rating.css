@@ -1,0 +1,26 @@
+
+.rating-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-button {
+  border: none;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 32px;
+  color: #999;
+  line-height: 1;
+}
+
+.star-button.active {
+  color: #f5a623;
+}
+
+.star-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

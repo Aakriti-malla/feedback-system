@@ -1,0 +1,139 @@
+<div class="mx-auto my-8 max-w-xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+  <h2 class="mb-6 text-2xl font-semibold text-gray-800">Employee Trip Feedback</h2>
+  <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="space-y-5">
+    <label for="tripId" class="block text-sm font-medium text-gray-700">Select Trip</label>
+    <select
+      id="tripId"
+      formControlName="tripId"
+      class="w-full rounded-md cursor-pointer border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+    >
+      <option value="">Select a trip</option>
+      @for (trip of trips(); track trip.tripId) {
+        <option [value]="trip.tripId" [disabled]="isTripRated(trip.tripId)">
+          {{ trip.tripId }} - {{ trip.driverName }}
+
+          @if (submissions().some(s => s.tripId === trip.tripId)) {
+            (Already rated)
+          }
+        </option>
+      }
+    </select>
+
+    @if (feedbackForm.controls.tripId.touched && feedbackForm.controls.tripId.invalid) {
+      <p class="text-sm text-red-600">Please select a trip.</p>
+    }
+
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-gray-700"> Rate your experience </label>
+      <app-rating
+        [rating]="feedbackForm.controls.rating.value"
+        (ratingChange)="feedbackForm.controls.rating.setValue($any($event))"
+      />
+      @if (feedbackForm.controls.rating.touched && feedbackForm.controls.rating.invalid) {
+        <p class="text-sm text-red-600">Please select a rating.</p>
+      }
+    </div>
+
+    <div class="space-y-2">
+      <p class="text-sm font-medium text-gray-700">Was the driver on time?</p>
+
+      <div class="flex gap-3">
+        <button
+          type="button"
+          class="rounded-md border px-6 py-2 text-sm cursor-pointer"
+          [class.border-blue-600]="feedbackForm.controls.onTime.value === true"
+          [class.bg-blue-600]="feedbackForm.controls.onTime.value === true"
+          [class.text-white]="feedbackForm.controls.onTime.value === true"
+          [class.border-gray-300]="feedbackForm.controls.onTime.value !== true"
+          (click)="
+            feedbackForm.controls.onTime.setValue(true);
+            feedbackForm.controls.onTime.markAsTouched()
+          "
+        >
+          Yes
+        </button>
+
+        <button
+          type="button"
+          class="rounded-md border px-6 py-2 text-sm cursor-pointer"
+          [class.border-blue-600]="feedbackForm.controls.onTime.value === false"
+          [class.bg-blue-600]="feedbackForm.controls.onTime.value === false"
+          [class.text-white]="feedbackForm.controls.onTime.value === false"
+          [class.border-gray-300]="feedbackForm.controls.onTime.value !== false"
+          (click)="
+            feedbackForm.controls.onTime.setValue(false);
+            feedbackForm.controls.onTime.markAsTouched()
+          "
+        >
+          No
+        </button>
+      </div>
+      @if (feedbackForm.controls.onTime.touched && feedbackForm.controls.onTime.invalid) {
+        <p class="text-sm text-red-600">Please answer this question.</p>
+      }
+    </div>
+    <div class="space-y-2">
+      <p class="text-sm font-medium text-gray-700">Was the cab clean?</p>
+
+      <div class="flex gap-3">
+        <button
+          type="button"
+          class="rounded-md border px-6 py-2 text-sm cursor-pointer"
+          [class.border-blue-600]="feedbackForm.controls.cleanCab.value === true"
+          [class.bg-blue-600]="feedbackForm.controls.cleanCab.value === true"
+          [class.text-white]="feedbackForm.controls.cleanCab.value === true"
+          [class.border-gray-300]="feedbackForm.controls.cleanCab.value !== true"
+          (click)="feedbackForm.controls.cleanCab.setValue(true); feedbackForm.controls.cleanCab.markAsTouched()"
+        >
+          Yes
+        </button>
+
+        <button
+          type="button"
+          class="rounded-md border px-6 py-2 text-sm cursor-pointer"
+          [class.border-blue-600]="feedbackForm.controls.cleanCab.value === false"
+          [class.bg-blue-600]="feedbackForm.controls.cleanCab.value === false"
+          [class.text-white]="feedbackForm.controls.cleanCab.value === false"
+          [class.border-gray-300]="feedbackForm.controls.cleanCab.value !== false"
+          (click)="feedbackForm.controls.cleanCab.setValue(false); feedbackForm.controls.cleanCab.markAsTouched()"
+        >
+          No
+        </button>
+      </div>
+      @if (feedbackForm.controls.cleanCab.touched && feedbackForm.controls.cleanCab.invalid) {
+        <p class="text-sm text-red-600">Please answer this question.</p>
+      }
+    </div>
+
+    <div class="space-y-2">
+      <label for="comment" class="block text-sm font-medium text-gray-700">
+        Comments (optional)
+      </label>
+
+      <textarea
+        id="comment"
+        formControlName="comment"
+        maxlength="200"
+        rows="4"
+        placeholder="Share your experience..."
+        class="w-full resize-y rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+      ></textarea>
+
+      <p class="text-right text-xs text-gray-500">
+        {{ feedbackForm.controls.comment.value?.length ?? 0 }}/200
+      </p>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="feedbackForm.invalid"
+      class="w-full rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300 cursor-pointer"
+    >
+      Submit Feedback
+    </button>
+
+    @if (submissionMessage) {
+      <p role="status" class="text-sm text-green-700">{{ submissionMessage }}</p>
+    }
+  </form>
+</div>

@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Feedback } from './components/feedback/feedback';
+import { Dashboard } from './components/dashboard/dashboard';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Feedback, Dashboard],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
