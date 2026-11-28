@@ -74,4 +74,10 @@ export class Feedback {
   clearSubmissionMessage(): void {
     this.submissionMessage = '';
   }
+
+  get selectedTrip() {
+    const selectedTripId = this.feedbackForm.controls.tripId.value;
+
+    return this.trips().find((trip) => trip.tripId === selectedTripId);
+  }
 }

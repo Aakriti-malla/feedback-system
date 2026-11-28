@@ -29,6 +29,12 @@
       <p class="text-sm text-red-600">Please select a trip.</p>
     }
 
+    @if (selectedTrip; as trip) {
+      <p class="text-sm font-medium text-gray-800 p-4 bg-gray-300">
+        Driver: {{ trip.driverName }} ({{ trip.driverId }})
+      </p>
+    }
+
     <div class="space-y-2">
       <label class="block text-sm font-medium text-gray-700"> Rate your experience </label>
       <app-rating
