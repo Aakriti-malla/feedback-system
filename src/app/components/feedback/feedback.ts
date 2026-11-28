@@ -70,4 +70,8 @@ export class Feedback {
 
     this.submissionMessage = 'Feedback submitted successfully.';
   }
+
+  clearSubmissionMessage(): void {
+    this.submissionMessage = '';
+  }
 }

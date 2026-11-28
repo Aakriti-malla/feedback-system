@@ -1,6 +1,12 @@
 <div class="mx-auto my-8 max-w-xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
   <h2 class="mb-6 text-2xl font-semibold text-gray-800">Employee Trip Feedback</h2>
-  <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="space-y-5">
+  <form
+    [formGroup]="feedbackForm"
+    (ngSubmit)="onSubmit()"
+    (input)="clearSubmissionMessage()"
+    (change)="clearSubmissionMessage()"
+    class="space-y-5"
+  >
     <label for="tripId" class="block text-sm font-medium text-gray-700">Select Trip</label>
     <select
       id="tripId"
@@ -83,7 +89,10 @@
           [class.bg-blue-600]="feedbackForm.controls.cleanCab.value === true"
           [class.text-white]="feedbackForm.controls.cleanCab.value === true"
           [class.border-gray-300]="feedbackForm.controls.cleanCab.value !== true"
-          (click)="feedbackForm.controls.cleanCab.setValue(true); feedbackForm.controls.cleanCab.markAsTouched()"
+          (click)="
+            feedbackForm.controls.cleanCab.setValue(true);
+            feedbackForm.controls.cleanCab.markAsTouched()
+          "
         >
           Yes
         </button>
@@ -95,7 +104,10 @@
           [class.bg-blue-600]="feedbackForm.controls.cleanCab.value === false"
           [class.text-white]="feedbackForm.controls.cleanCab.value === false"
           [class.border-gray-300]="feedbackForm.controls.cleanCab.value !== false"
-          (click)="feedbackForm.controls.cleanCab.setValue(false); feedbackForm.controls.cleanCab.markAsTouched()"
+          (click)="
+            feedbackForm.controls.cleanCab.setValue(false);
+            feedbackForm.controls.cleanCab.markAsTouched()
+          "
         >
           No
         </button>
